@@ -59,6 +59,48 @@ console.log(multiply(2, 4));    // 8
 console.log(multiply(10, -5));  // -50
 console.log(multiply(3, 7.5));  // 22.5
 
+// 14. Write a function `absoluteNineteen` to compute the absolute difference between a specified number and 19. Returns triple their absolute difference if the specified number is greater than 19.
+function absoluteNineteen(n) {
+    let diff = Math.abs(n - 19);
+    if (n > 19) {
+        return diff * 3;
+    }
+    return diff;
+}
+
+console.log(absoluteNineteen(10));
+console.log(absoluteNineteen(19));
+console.log(absoluteNineteen(25));
+
+// 15. Write a function `switchLetters` that creates a new string from a given string changing the position of first and last characters. 
+// ```
+// switchLetters("anne")         //return "enna"
+// switchLetters("hello world")  //return "dello worlh"
+// switchLetters("a")            //return "a"
+// switchLetters("")             //return ""
+function switchLetters(str) {
+    if (str.length <= 1) return str;
+    return str[str.length - 1] + str.slice(1, -1) + str[0];
+}
+
+console.log(switchLetters("anne"));
+console.log(switchLetters("hello world"));
+console.log(switchLetters("a"));
+console.log(switchLetters(""));
 
 
+// 16. Write a function `changeString` to replace every character in a given string with the character following it in the alphabet/
+// ```
+// changeString("abc")             //return "bcd"
+// changeString("helloworld")      //return "ifmmpxpsme"
 
+function changeString(str) {
+    let result = "";
+    for (let i = 0; i < str.length; i++) {
+        result += String.fromCharCode(str.charCodeAt(i) + 1);
+    }
+    return result;
+}
+
+console.log(changeString("abc"));
+console.log(changeString("helloworld"));
